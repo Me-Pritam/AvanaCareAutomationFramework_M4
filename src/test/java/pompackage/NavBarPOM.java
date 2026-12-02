@@ -16,6 +16,8 @@ public class NavBarPOM
     private By cartLink = By.xpath("//a[@id='navCart']");
     private By logInButton = By.xpath("//a[@id='navLogin']");
     private By registerButton = By.xpath("//a[@id='navRegister']");
+    private By profileDropDown = By.xpath("//button[@id='userMenuDropdown']");
+
 
     WebDriver driver;
 
@@ -62,6 +64,10 @@ public class NavBarPOM
 
     public WebElement getRegisterButton() {
         return driver.findElement(registerButton);
+    }
+
+    public WebElement getProfileDropDown() {
+        return driver.findElement(profileDropDown);
     }
 
     public void clickOnCompanyLogo()
@@ -117,5 +123,10 @@ public class NavBarPOM
     public void clickOnRegisterButton()
     {
         getRegisterButton().click();
+    }
+
+    public void clickOnProfileDropDown()
+    {
+        getProfileDropDown().click();
     }
 }
