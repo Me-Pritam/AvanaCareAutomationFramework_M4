@@ -7,71 +7,36 @@ import org.openqa.selenium.support.PageFactory;
 
 public class LoginPagePOM
 {
-    @FindBy(xpath = "//button[@id='patientTab']")
-    private WebElement patientButton;
+   @FindBy(xpath = "//input[@name='user-name']")
+    private WebElement userNameField;
 
-    @FindBy(xpath = "//button[@id='adminTab']")
-    private WebElement adminButton;
-
-    @FindBy(xpath = "//input[@id='emailInput']")
-    private WebElement emailField;
-
-    @FindBy(xpath = "//input[@id='passwordInput']")
+   @FindBy(xpath = "//input[@name='password']")
     private WebElement passwordField;
 
-    @FindBy(xpath = "//a[@id='forgotPasswordLink']")
-    private WebElement forgetPasswordLink;
+   @FindBy(xpath = "//input[@id='login-button']")
+    private WebElement logInButton;
 
-    @FindBy(xpath = "//span[@id='togglePasswordBtn']")
-    private WebElement showPasswordButton;
+   public LoginPagePOM(WebDriver driver)
+   {
+       PageFactory.initElements(driver,this);
+   }
 
-    @FindBy(xpath = "//button[@id='loginButton']")
-    private WebElement signButton;
-
-    @FindBy(xpath = "//input[@id='rememberMeCheckbox']")
-    private WebElement remeberMeButton;
-
-    public LoginPagePOM(WebDriver driver)
-    {
-        PageFactory.initElements(driver,this);
-    }
-
-    public WebElement getPatientButton() {
-        return patientButton;
-    }
-
-    public WebElement getAdminButton() {
-        return adminButton;
-    }
-
-    public WebElement getEmailField() {
-        return emailField;
+    public WebElement getUserNameField() {
+        return userNameField;
     }
 
     public WebElement getPasswordField() {
         return passwordField;
     }
 
-    public WebElement getForgetPasswordLink() {
-        return forgetPasswordLink;
+    public WebElement getLogInButton() {
+        return logInButton;
     }
 
-    public WebElement getShowPasswordButton() {
-        return showPasswordButton;
-    }
-
-    public WebElement getSignButton() {
-        return signButton;
-    }
-
-    public WebElement getRememberMeButton() {
-        return remeberMeButton;
-    }
-
-    public void performLogIn(String email, String password)
+    public void performLogIn(String userName,String password)
     {
-        getEmailField().sendKeys(email);
+        getUserNameField().sendKeys(userName);
         getPasswordField().sendKeys(password);
-        getSignButton().click();
+        getLogInButton().click();
     }
 }

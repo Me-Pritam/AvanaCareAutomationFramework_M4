@@ -3,10 +3,13 @@ package utilitypackage;
 import org.openqa.selenium.InvalidArgumentException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.edge.EdgeDriver;
 import org.openqa.selenium.firefox.FirefoxDriver;
 
 import java.time.Duration;
+import java.util.HashMap;
+import java.util.Map;
 
 public class BrowserUtils
 {
@@ -17,7 +20,11 @@ public class BrowserUtils
         switch (browser.toLowerCase())
         {
             case "chrome":
-                driver = new ChromeDriver();
+                Map<String,Object> prefs = new HashMap<>();
+                prefs.put("profile.password_manager_leak_detection",false);
+                ChromeOptions options = new ChromeOptions();
+                options.setExperimentalOption("prefs",prefs);
+                driver = new ChromeDriver(options);
                 break;
 
             case "firefox":

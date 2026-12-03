@@ -49,7 +49,7 @@ public class LogInUsing_POM_Utils
             login = new LoginPagePOM(driver);
 
 
-            navbar.clickOnLoginButton();
+//            navbar.clickOnLoginButton();
             login.performLogIn(email,password);
 
 

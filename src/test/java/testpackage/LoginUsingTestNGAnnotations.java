@@ -32,7 +32,7 @@ public class LoginUsingTestNGAnnotations
        navBar = new NavBarPOM(driver);
        logInPage = new LoginPagePOM(driver);
 
-       navBar.clickOnLoginButton();
+//       navBar.clickOnLoginButton();
     }
 
     @Test(dependsOnMethods = "goToLinkAndLoadPage",priority = -1,enabled = false)
