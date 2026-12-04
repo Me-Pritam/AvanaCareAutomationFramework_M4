@@ -10,35 +10,35 @@ public class ExcelUtils
 
     public String getSingleCellData(String sheetName, int rowNum, int cellNum) throws Exception
     {
-        fis = new FileInputStream("./src/test/resources/TestDataFolder/DummyTestSheet.xlsx");
+        fis = new FileInputStream("./src/test/resources/TestDataFolder/SauceDemoTestData.xlsx");
 
         return WorkbookFactory.create(fis).getSheet(sheetName).getRow(rowNum).getCell(cellNum).toString();
     }
 
     public int getFirstRowCountFromSheet(String sheetName) throws Exception
     {
-        fis = new FileInputStream("./src/test/resources/TestDataFolder/DummyTestSheet.xlsx");
+        fis = new FileInputStream("./src/test/resources/TestDataFolder/SauceDemoTestData.xlsx");
 
         return WorkbookFactory.create(fis).getSheet(sheetName).getFirstRowNum();
     }
 
     public int getLastRowCountFromSheet(String sheetName) throws Exception
     {
-        fis = new FileInputStream("./src/test/resources/TestDataFolder/DummyTestSheet.xlsx");
+        fis = new FileInputStream("./src/test/resources/TestDataFolder/SauceDemoTestData.xlsx");
 
         return WorkbookFactory.create(fis).getSheet(sheetName).getLastRowNum();
     }
 
     public int getFirstCellCountFromRowInSheet(String sheetName,int rowNum) throws Exception
     {
-        fis = new FileInputStream("./src/test/resources/TestDataFolder/DummyTestSheet.xlsx");
+        fis = new FileInputStream("./src/test/resources/TestDataFolder/SauceDemoTestData.xlsx");
 
         return WorkbookFactory.create(fis).getSheet(sheetName).getRow(rowNum).getFirstCellNum();
     }
 
     public int getLastCellCountFromRowInSheet(String sheetName,int rowNum) throws Exception
     {
-        fis = new FileInputStream("./src/test/resources/TestDataFolder/DummyTestSheet.xlsx");
+        fis = new FileInputStream("./src/test/resources/TestDataFolder/SauceDemoTestData.xlsx");
 
         return WorkbookFactory.create(fis).getSheet(sheetName).getRow(rowNum).getLastCellNum();
     }
