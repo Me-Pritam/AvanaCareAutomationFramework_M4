@@ -26,11 +26,11 @@ public class InventoryPagePOM
     {
         for(WebElement productCard : getAllItemsCards())
         {
-            String productName= productCard.findElement(By.xpath("./descendant::div[@class='inventory_item_label']/a")).getText();
+            WebElement productName= productCard.findElement(By.xpath(".//descendant::div[@class='inventory_item_label']/a"));
 
-            if (productName.equals(givenProductName))
+            if (productName.getText().equals(givenProductName))
             {
-                productCard.click();
+                productName.click();
                 break;
             }
         }

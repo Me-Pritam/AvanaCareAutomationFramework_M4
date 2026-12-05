@@ -23,7 +23,7 @@ public class BrowserUtils
                 Map<String,Object> prefs = new HashMap<>();
                 prefs.put("profile.password_manager_leak_detection",false);
                 ChromeOptions options = new ChromeOptions();
-                options.addArguments("--headless");
+//                options.addArguments("--headless");
                 options.setExperimentalOption("prefs",prefs);
                 driver = new ChromeDriver(options);
                 break;
@@ -63,6 +63,11 @@ public class BrowserUtils
     public void waitForElementsLoad(int time)
     {
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(time));
+    }
+
+    public String getRunningURL()
+    {
+        return getDriver().getCurrentUrl();
     }
 
     public void closeBrowser()
