@@ -5,9 +5,7 @@ import org.testng.annotations.BeforeClass;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.BeforeSuite;
 import org.testng.annotations.BeforeTest;
-import pompackage.InventoryPagePOM;
-import pompackage.LoginPagePOM;
-import pompackage.NavBarPOM;
+import pompackage.*;
 import utilitypackage.ActionsUtils;
 import utilitypackage.BrowserUtils;
 import utilitypackage.PropertyFileUtils;
@@ -18,10 +16,15 @@ public class AddingItemByNameBaseClass
     public String url;
     public String email;
     public String password;
+    public String desiredProduct;
 
     public NavBarPOM navBar;
     public LoginPagePOM login;
     public InventoryPagePOM inventory;
+    public ProductPagePOM product;
+    public CartPagePOM cart;
+    public CheckOutStepOnePOM checkOutStepOne;
+    public CheckOutStepTwoPOM checkOutStepTwo;
 
     public BrowserUtils browserUtils;
     public PropertyFileUtils property;
@@ -40,6 +43,7 @@ public class AddingItemByNameBaseClass
            url = property.getValueOfKey("url");
            email = property.getValueOfKey("email");
            password = property.getValueOfKey("password");
+           desiredProduct = property.getValueOfKey("desiredProduct");
        }
        catch (Exception e)
        {
@@ -67,6 +71,10 @@ public class AddingItemByNameBaseClass
        login = new LoginPagePOM(driver);
        navBar = new NavBarPOM(driver);
        inventory = new InventoryPagePOM(driver);
+       product = new ProductPagePOM(driver);
+       cart = new CartPagePOM(driver);
+       checkOutStepOne = new CheckOutStepOnePOM(driver);
+       checkOutStepTwo = new CheckOutStepTwoPOM(driver);
    }
 
    @BeforeClass(dependsOnMethods = "loadPages")

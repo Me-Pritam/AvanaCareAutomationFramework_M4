@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<suite name="Executing_Hard_Assertion">
+    <test name="HardAssertion_Execution_Scope">
+        <classes>
+            <class name="testpackage.AddingItemToCartUsingHardAssertion">
+                <methods>
+                    <include name="verifyInventoryPageIsLoaded"/>
+                    <include name="selectDesiredProductInInventory"/>
+                    <include name="verifyProductPageIsOpened"/>
+                    <include name="verifyProductNameIsSame"/>
+                    <include name="addDesiredItemToCart"/>
+                    <include name="goToCartPage"/>
+                    <include name="verifyCartPageIsOpened"/>
+                    <include name="gotoCheckOutStepOnePage"/>
+                    <include name="verifyCheckOutStepOnePageIsOpened"/>
+                    <include name="fillDetails"/>
+                    <include name="verifyCheckOutStepTwoPageIsOpened"/>
+                    <include name="finishPurchasing"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+</suite>

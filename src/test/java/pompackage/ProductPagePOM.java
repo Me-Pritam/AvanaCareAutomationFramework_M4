@@ -10,6 +10,9 @@ public class ProductPagePOM
     @FindBy(xpath = "//button[text()='Add to cart']")
     private WebElement addToCartButton;
 
+    @FindBy(xpath = "//div[@data-test='inventory-item-name']")
+    private WebElement displayedProductName;
+
     public ProductPagePOM(WebDriver driver)
     {
         PageFactory.initElements(driver,this);
@@ -19,8 +22,19 @@ public class ProductPagePOM
         return addToCartButton;
     }
 
+    public WebElement getDisplayedProductName() {
+        return displayedProductName;
+    }
+
     public void clickOnAddToCartButton()
     {
         getAddToCartButton().click();
     }
+
+    public String getProductName()
+    {
+        return getDisplayedProductName().getText();
+    }
+
+
 }
