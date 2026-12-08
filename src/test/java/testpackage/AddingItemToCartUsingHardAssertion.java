@@ -1,16 +1,21 @@
 package testpackage;
 
 import baseclasspackage.AddingItemByNameBaseClass;
+import org.openqa.selenium.WebDriver;
 import org.testng.Assert;
 import org.testng.Reporter;
 import org.testng.annotations.Test;
 
 public class AddingItemToCartUsingHardAssertion extends AddingItemByNameBaseClass
 {
+    WebDriver driver;
+
 
     @Test
     public void verifyInventoryPageIsLoaded()
     {
+        this.driver = driver;
+
         Assert.assertEquals(browserUtils.getRunningURL(),"https://www.saucedemo.com/inventory.html","Inventory Page is not opened");
         Reporter.log("The Inventory Page is opened",true);
     }
@@ -32,7 +37,7 @@ public class AddingItemToCartUsingHardAssertion extends AddingItemByNameBaseClas
     public void verifyProductNameIsSame()
     {
         Assert.assertEquals(product.getProductName(),desiredProduct,"In Product Page the Product name is different");
-        Reporter.log("In the Porduct Page the Desired Product name is Same",true);
+        Reporter.log("In the Product Page the Desired Product name is Same",true);
     }
 
     @Test(dependsOnMethods ="verifyProductNameIsSame" )
