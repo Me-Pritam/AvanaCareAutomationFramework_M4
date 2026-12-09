@@ -55,7 +55,7 @@ public class AddingItemToCartUsingHardAssertion extends AddingItemByNameBaseClas
     @Test(dependsOnMethods = "goToCartPage")
     public void verifyCartPageIsOpened()
     {
-//        Assert.fail("Failed Intentionally");
+        Assert.fail("Failed Intentionally");
 
         Assert.assertEquals(browserUtils.getRunningURL(),"https://www.saucedemo.com/cart.html","Cart Page is not Opened");
         Reporter.log("The Cart Page is opened",true);

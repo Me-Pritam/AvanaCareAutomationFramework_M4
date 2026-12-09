@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Failed suite [BatchExecutionSuite]" guice-stage="DEVELOPMENT">
+  <test thread-count="5" name="Batch_Execution_Scope(failed)">
+    <classes>
+      <class name="testpackage.AddingItemToCartUsingHardAssertion">
+        <methods>
+          <include name="selectDesiredProductInInventory"/>
+          <include name="verifyCartPageIsOpened"/>
+          <include name="gotoCheckOutStepOnePage"/>
+          <include name="verifyCheckOutStepOnePageIsOpened"/>
+          <include name="endExecution"/>
+          <include name="addDesiredItemToCart"/>
+          <include name="finishPurchasing"/>
+          <include name="loadPages"/>
+          <include name="verifyProductNameIsSame"/>
+          <include name="verifyInventoryPageIsLoaded"/>
+          <include name="loadUtils"/>
+          <include name="verifyProductPageIsOpened"/>
+          <include name="verifyCheckOutStepTwoPageIsOpened"/>
+          <include name="goToCartPage"/>
+          <include name="ReadConfigData"/>
+          <include name="fillDetails"/>
+          <include name="doLogIn"/>
+        </methods>
+      </class> <!-- testpackage.AddingItemToCartUsingHardAssertion -->
+    </classes>
+  </test> <!-- Batch_Execution_Scope(failed) -->
+</suite> <!-- Failed suite [BatchExecutionSuite] -->

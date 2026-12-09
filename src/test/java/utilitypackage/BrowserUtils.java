@@ -13,7 +13,7 @@ import java.util.Map;
 
 public class BrowserUtils
 {
-    public WebDriver driver;
+    ThreadLocal<WebDriver> tlDriver = new ThreadLocal<>();
 
     public void openBrowser(String browser)
     {
@@ -25,44 +25,45 @@ public class BrowserUtils
                 ChromeOptions options = new ChromeOptions();
 //                options.addArguments("--headless");
                 options.setExperimentalOption("prefs",prefs);
-                driver = new ChromeDriver(options);
+                tlDriver.set(new ChromeDriver(options));
                 break;
 
             case "firefox":
-                driver = new FirefoxDriver();
+                tlDriver.set(new FirefoxDriver());
                 break;
 
             case "edge":
-                driver = new EdgeDriver();
+                tlDriver.set(new EdgeDriver());
                 break;
 
             default: throw new InvalidArgumentException("Incorrect Browser Name");
         }
     }
 
+
     public WebDriver getDriver()
     {
-        return  driver;
+        return  tlDriver.get();
     }
 
     public void maximizeBrowser()
     {
-        driver.manage().window().maximize();
+        getDriver().manage().window().maximize();
     }
 
     public void openUrl(String url)
     {
-        driver.get(url);
+        getDriver().get(url);
     }
 
     public void waitForPageLoad(int time)
     {
-        driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(time));
+        getDriver().manage().timeouts().pageLoadTimeout(Duration.ofSeconds(time));
     }
 
     public void waitForElementsLoad(int time)
     {
-        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(time));
+        getDriver().manage().timeouts().implicitlyWait(Duration.ofSeconds(time));
     }
 
     public String getRunningURL()
@@ -72,9 +73,9 @@ public class BrowserUtils
 
     public void closeBrowser()
     {
-        if (driver != null)
+        if (getDriver() != null)
         {
-            driver.quit();
+            getDriver().quit();
         }
     }
 

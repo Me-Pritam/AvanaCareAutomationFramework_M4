@@ -1,10 +1,7 @@
 package baseclasspackage;
 
 import org.openqa.selenium.WebDriver;
-import org.testng.annotations.BeforeClass;
-import org.testng.annotations.BeforeMethod;
-import org.testng.annotations.BeforeSuite;
-import org.testng.annotations.BeforeTest;
+import org.testng.annotations.*;
 import pompackage.*;
 import utilitypackage.ActionsUtils;
 import utilitypackage.BrowserUtils;
@@ -32,7 +29,7 @@ public class AddingItemByNameBaseClass
 
     public WebDriver driver;
 
-   @BeforeSuite
+   @BeforeClass
    public void ReadConfigData()
    {
        try
@@ -51,7 +48,7 @@ public class AddingItemByNameBaseClass
        }
    }
 
-   @BeforeTest
+   @BeforeClass(dependsOnMethods = "ReadConfigData")
     public void loadUtils()
    {
        browserUtils = new BrowserUtils();
@@ -65,7 +62,7 @@ public class AddingItemByNameBaseClass
        actions = new ActionsUtils(driver);
    }
 
-   @BeforeClass
+   @BeforeClass(dependsOnMethods = "loadUtils")
     public void loadPages()
    {
        login = new LoginPagePOM(driver);
@@ -81,6 +78,12 @@ public class AddingItemByNameBaseClass
     public void doLogIn()
    {
        login.performLogIn(email,password);
+   }
+
+   @AfterClass
+    public void endExecution()
+   {
+       browserUtils.closeBrowser();
    }
 
 
