@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<suite name="Group Execution Suite" group-by-instances="true">
+
+    <groups>
+        <run>
+            <include name="Integration"/>
+        </run>
+    </groups>
+
+    <test name="Group Execution Scope">
+
+        <classes>
+            <class name="testpackage.GroupExecutionClassOne"/>
+            <class name="testpackage.GroupExecutionClassSecond"/>
+
+        </classes>
+    </test>
+</suite>
